@@ -1,0 +1,13 @@
+{
+  "name": "appletv-tv-linux-research",
+  "version": "0.0.1",
+  "description": "Focused interoperability research and original-source splash renderer for Linux",
+  "private": true,
+  "license": "MIT",
+  "main": "src/main.cjs",
+  "scripts": {
+    "check": "node --check src/main.cjs && node --check src/renderer.cjs && node --check src/resources.cjs",
+    "test": "node --test test/*.test.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

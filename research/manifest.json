@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Apple TV",
-  "checkpoint": "offline-native-and-bootstrap-research",
+  "checkpoint": "focused-native-and-original-splash-on-linux",
   "package": {
     "artifact": "apple-tv-original.ipk",
     "bytes": 24886220,
@@ -223,27 +223,306 @@
   },
   "ghidra": {
     "version": "12.1.4",
-    "attempt": "REA CLI entry function on exact AppleTV ELF",
-    "result": "provider_timeout",
-    "startupBudgetMs": 330000,
-    "functionDossierReturned": false,
-    "reason": "Whole-program cold import/automatic analysis did not finish within the startup deadline. No repeated identical import was started.",
-    "completeReverseEngineering": false
+    "firstAttempt": {
+      "attempt": "REA CLI entry function on exact AppleTV ELF",
+      "result": "provider_timeout",
+      "startupBudgetMs": 330000,
+      "functionDossierReturned": false,
+      "reason": "Whole-program cold import/automatic analysis did not finish within the startup deadline. No repeated identical import was started."
+    },
+    "recovery": "Existing partial temporary project had been removed. Imported once with automatic analysis disabled; retained the new project and reused it for exact symbol-seeded queries.",
+    "autoAnalysis": false,
+    "imageBase": "0x00010000",
+    "armCodeExecuted": false,
+    "functions": [
+      {
+        "symbol": "main",
+        "address": "000a37d0",
+        "elfAddressThumb": "0x937d1",
+        "bodyBytes": 4084,
+        "completed": true,
+        "pseudocodeBytes": 25573,
+        "pseudocodeSha256": "8c874efa836d6cb0d9f83d8eab58fb68f3128b660e07da60666b47c7483b4966",
+        "role": "startup-and-native-bridge"
+      },
+      {
+        "symbol": "_ZN7LunaSdk4Luna14createInstanceEPKciPS2_S2_",
+        "address": "004a92b0",
+        "elfAddressThumb": "0x4992b1",
+        "bodyBytes": 764,
+        "completed": true,
+        "pseudocodeBytes": 5268,
+        "pseudocodeSha256": "91d72263c411ea0c668ae368527c502133d149f2a67198a4fb3d949ff671500b",
+        "role": "startup-and-native-bridge"
+      },
+      {
+        "symbol": "_ZN4Luna9AppEngine12mountJetpackEv",
+        "address": "004ada9c",
+        "elfAddressThumb": "0x49da9d",
+        "bodyBytes": 1000,
+        "completed": true,
+        "pseudocodeBytes": 6843,
+        "pseudocodeSha256": "9c4b844b0237d8a00eaecf835d6dc6dfde1de3ec4888ec35be218b6d757d20c6",
+        "role": "startup-and-native-bridge"
+      },
+      {
+        "symbol": "_ZN4Luna9AppEngine3runEv",
+        "address": "004ae238",
+        "elfAddressThumb": "0x49e239",
+        "bodyBytes": 1300,
+        "completed": true,
+        "pseudocodeBytes": 8781,
+        "pseudocodeSha256": "f443bad70094c8f5eea411982b0bf80439033748bb7ebfe16112d20347e70b0b",
+        "role": "startup-and-native-bridge"
+      },
+      {
+        "symbol": "_ZN4Luna11Application5mountERKSt6vectorIhSaIhEERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEES5_",
+        "address": "004b10b4",
+        "elfAddressThumb": "0x4a10b5",
+        "bodyBytes": 172,
+        "completed": true,
+        "pseudocodeBytes": 1499,
+        "pseudocodeSha256": "7859bad341f73ca61b5b6ae2f4f2451a4b70eae0198a41e06ebe0ec0ab895ed8",
+        "role": "startup-and-native-bridge"
+      },
+      {
+        "symbol": "_ZL25registerModulelunaExportsN2v85LocalINS_6ObjectEEENS0_INS_5ValueEEENS0_INS_7ContextEEE",
+        "address": "00c3fa6c",
+        "elfAddressThumb": "0xc2fa6d",
+        "bodyBytes": 2512,
+        "completed": true,
+        "pseudocodeBytes": 18926,
+        "pseudocodeSha256": "a23a6bb268a5239c4f8bb682be21aaf785c2a6a835aa38e263fde0e1c45daeb6",
+        "role": "startup-and-native-bridge"
+      },
+      {
+        "symbol": "JetPackReaderProcess",
+        "address": "004c0490",
+        "elfAddressThumb": "0x4b0491",
+        "bodyBytes": 278,
+        "completed": true,
+        "pseudocodeBytes": 1678,
+        "pseudocodeSha256": "3800900df39b01292280b26d7da8587382955d98ec3003072d6781426bf1de07",
+        "role": "archive-reader-routing"
+      },
+      {
+        "symbol": "_ZN7JetPack11readSegmentERNS_12ReaderConfigENS_10SegmentTagESt10shared_ptrINS_10BaseStreamEE",
+        "address": "004bff20",
+        "elfAddressThumb": "0x4aff21",
+        "bodyBytes": 280,
+        "completed": true,
+        "pseudocodeBytes": 2252,
+        "pseudocodeSha256": "e6939be5dc5c4a713ef90633f6160b4d8edbc5a7895fb4babe11819a6361d14f",
+        "role": "archive-reader-routing"
+      },
+      {
+        "symbol": "_ZN7JetPack17readBrotliSegmentERNS_12ReaderConfigESt10shared_ptrINS_10BaseStreamEE",
+        "address": "004c0f20",
+        "elfAddressThumb": "0x4b0f21",
+        "bodyBytes": 244,
+        "completed": true,
+        "pseudocodeBytes": 1580,
+        "pseudocodeSha256": "c040f278d5c4b04fd092a34fea81f529830c046918411d04960a8d46d9da2c0a",
+        "role": "archive-reader-routing"
+      },
+      {
+        "symbol": "_ZN7JetPack20readSegmentContainerERNS_12ReaderConfigESt10shared_ptrINS_10BaseStreamEE",
+        "address": "004c10d4",
+        "elfAddressThumb": "0x4b10d5",
+        "bodyBytes": 328,
+        "completed": true,
+        "pseudocodeBytes": 2597,
+        "pseudocodeSha256": "5b8e37cd5eaa92b079edbca12dc24696d67cedbb784408aa4e9aa2f15194bd7c",
+        "role": "archive-reader-routing"
+      },
+      {
+        "symbol": "_ZN7JetPack24readSerializationSegmentERNS_12ReaderConfigESt10shared_ptrINS_10BaseStreamEE",
+        "address": "004c2918",
+        "elfAddressThumb": "0x4b2919",
+        "bodyBytes": 156,
+        "completed": true,
+        "pseudocodeBytes": 569,
+        "pseudocodeSha256": "a0d652af406170ba724952cf1824deb3c7425968ef74b20b4faaebab52c0c6b4",
+        "role": "archive-reader-routing"
+      },
+      {
+        "symbol": "_ZN7JetPack17readJetPackStreamERNS_12ReaderConfigESt10shared_ptrINS_10BaseStreamEEbS2_INS_17SignatureVerifierEE",
+        "address": "004c0038",
+        "elfAddressThumb": "0x4b0039",
+        "bodyBytes": 180,
+        "completed": true,
+        "pseudocodeBytes": 1478,
+        "pseudocodeSha256": "02712ba4a87a04af9d7f71a4d4e15735192f5614f858b03c04dee52ccda21574",
+        "role": "archive-headers"
+      },
+      {
+        "symbol": "_ZN7JetPack15parseRootHeaderERNS_10BaseStreamERNS_17DiagnosticContextE",
+        "address": "004c45e4",
+        "elfAddressThumb": "0x4b45e5",
+        "bodyBytes": 252,
+        "completed": true,
+        "pseudocodeBytes": 2091,
+        "pseudocodeSha256": "2ed44e7a04dd7057810aabfc4614f36def3ad840c0c8556e571f80cd7f2a0ec8",
+        "role": "archive-headers"
+      },
+      {
+        "symbol": "_ZN7JetPack27parseSegmentContainerHeaderESt10shared_ptrINS_10BaseStreamEERNS_17DiagnosticContextE",
+        "address": "004c4040",
+        "elfAddressThumb": "0x4b4041",
+        "bodyBytes": 268,
+        "completed": true,
+        "pseudocodeBytes": 1864,
+        "pseudocodeSha256": "5184788c287c6d162634070f833d3d36dc5b098328ef67a6cae2799830164b82",
+        "role": "archive-headers"
+      },
+      {
+        "symbol": "_ZN7JetPack22parseDataSegmentHeaderERNS_10BaseStreamERNS_17DiagnosticContextE",
+        "address": "004c442c",
+        "elfAddressThumb": "0x4b442d",
+        "bodyBytes": 336,
+        "completed": true,
+        "pseudocodeBytes": 2224,
+        "pseudocodeSha256": "5d9097002933bc6b75135593820f74115e157bb841d110c0505c6a9a3908cab7",
+        "role": "archive-headers"
+      },
+      {
+        "symbol": "_ZN7JetPack15readRootSegmentERNS_12ReaderConfigESt10shared_ptrINS_10BaseStreamEEbS2_INS_17SignatureVerifierEE",
+        "address": "004c2258",
+        "elfAddressThumb": "0x4b2259",
+        "bodyBytes": 608,
+        "completed": true,
+        "pseudocodeBytes": 4482,
+        "pseudocodeSha256": "a1e87333db6b390443c1cdc032c68069463748e550ab56b01fc06fdd46c31882",
+        "role": "archive-root"
+      },
+      {
+        "symbol": "_ZN7JetPack22parseRootDynamicRegionERNS_10BaseStreamERNS_17DiagnosticContextE",
+        "address": "004c45d4",
+        "elfAddressThumb": "0x4b45d5",
+        "bodyBytes": 14,
+        "completed": true,
+        "pseudocodeBytes": 182,
+        "pseudocodeSha256": "12f04c1ea163dfbca6921e3a540d8a3cfcf68b5a6a0d5581cfaba3927e1e16cb",
+        "role": "archive-root"
+      }
+    ],
+    "completeReverseEngineering": false,
+    "coverage": "17 exact symbol-seeded functions, no whole-program analysis. Contiguous body ranges follow ELF symbol sizes; inferred types, calls and TLS relocations remain partial."
   },
   "confirmedLoadChain": [
     "Outer IPK contains a nested SquashFS data.img; the native executable is inside that filesystem.",
     "AppleTV is ARM EABI5 soft-float ELF32; imported graphics/platform functions include SDL2, GLES and NDL.",
     "res/main.js imports the native luna module, uses Application/Gfx APIs and an OTA .jetpack source at atve.tv.apple.com.",
-    "The updater mounts a Jetpack diff, then imports ./bootstrap. This is not established as a directly loadable HTML login page."
+    "The updater mounts a Jetpack diff, then imports ./bootstrap. This is not established as a directly loadable HTML login page.",
+    "Ghidra main and Luna module registration confirm embedded Node/V8 with native graphics, input, storage and media namespaces.",
+    "bootstrap.js loads app, vendor and page chunks through local CommonJS require; named welcome and QR flow resources exist.",
+    "A public unauthenticated OTA GET returned a signed JetPack version2 archive, not HTML. No archive mounted or signature trust claim.",
+    "Original unmodified main.js splash source ran in a local Linux Canvas2D adapter and produced the recorded screenshot.",
+    "WelcomeScreenFlow obtains server welcome data from an UTS-discovered getWelcomeScreen route before constructing the original page."
   ],
   "limits": [
-    "No original app, UI, login, account or media was executed.",
-    "No TV contacted, no decryption, no DRM/key/identity files read.",
-    "Selected regular payloads extracted for static analysis only; DRM files and platform DRM libraries were not extracted.",
-    "No Linux port, protected playback, output quality or Steam Deck compatibility claim."
+    "Original ARM executable was never executed; no TV contacted.",
+    "No account, login, media-license or playback request was made. No DRM/key/identity files extracted or read.",
+    "Original JavaScript executed only in owned offline module-load and original-splash probes; the complete client was not run.",
+    "Welcome class exports loaded, but no server welcome data was fabricated and the Welcome constructor was not invoked.",
+    "The downloaded JetPack remains private and unmounted; archive signature trust and full content layout remain unverified.",
+    "No complete Linux port, protected playback, output quality or Steam Deck compatibility claim."
   ],
-  "nextAction": "Resume with a reduced, explicitly documented native-analysis profile and focused Luna/graphics/input bridge mapping; then coordinate a separate real welcome/login UI trial.",
+  "nextAction": "Resolve anonymous configuration serialization/platform-family requirements while retaining truthful Linux identity; finish real text/image/layout bridge, then instantiate original Welcome only with an actual provider response. No brand guessing or account/media calls in this checkpoint.",
   "privateEvidenceDirectory": "build/research",
   "proprietaryCodeIncluded": false,
-  "createdAtUtc": "2026-12-02T22:20:30.412509+00:00"
+  "createdAtUtc": "2026-12-02T22:20:30.412509+00:00",
+  "updatedAtUtc": "2026-12-02T23:03:06.264073+00:00",
+  "ota": {
+    "status": 200,
+    "bytes": 4317467,
+    "sha256": "a697f209ebef50bbc2f153806701fe591527f19be47521f8be873f7aa782fffe",
+    "magicHex": "4a65745061636b0a0201000000010000",
+    "codeExecuted": false,
+    "origin": "https://atve.tv.apple.com",
+    "resourceType": "JetPack binary archive",
+    "queryOrFragmentUsed": false,
+    "rootVersion": 2,
+    "rootSignedFlag": true,
+    "signatureVerified": false,
+    "archiveMounted": false
+  },
+  "reaWelcomeJavaScript": {
+    "parentEvidenceId": "ev_064a2c0cf7d1aaaa3be7a9a51b75d5fcd1d1c4c8a1de362fb484d6a0ae35f893",
+    "summaryEvidenceId": "ev_a0c9a587929ac2fd2af6660e9d5a16da9850ef2c2f0b365ae935170d9a8e621f",
+    "sources": [
+      "WelcomeScreenPage.js",
+      "WelcomeScreenFlow.js",
+      "QRDialogPage.js"
+    ],
+    "coverage": "Three selected inert sources; partial semantic graph, ceilings reached; not full frontend coverage."
+  },
+  "linuxRuntime": {
+    "runtimeEvidenceId": "ev_76fbc63d9d3e7f3ef7b4ff3adfd118aa0c0683116994ad004f1e5a3fffb74cf4",
+    "result": "original-main-js-splash-rendered",
+    "electron": "44.10.1",
+    "chrome": "152.0.7977.169",
+    "platform": "linux",
+    "architecture": "x64",
+    "sourceSha256": "d9c95106c263090df8b893d34f8c8f261b52d722bf7fd63923e9ed38b31be9c8",
+    "ownedRenderer": "Canvas2D implementation of selected Luna graphics primitives",
+    "sourceModified": false,
+    "originalRootSet": 1,
+    "originalSpinnerFramesConstructed": 24,
+    "exitCode": 0,
+    "ownedCleanup": "verified",
+    "networkAllowed": false,
+    "welcomeOrLoginVerified": false,
+    "musicOrVideoVerified": false,
+    "steamDeckDeviceTested": false,
+    "screenshot": {
+      "path": "docs/screenshots/apple-tv-original-splash.png",
+      "bytes": 34409,
+      "sha256": "5d52bdfe085ee6b3c40320241be108bb39b02b1e3748b53f88d96536f2e490c7"
+    },
+    "scope": "Only original main.js splash/animation executed; local graphics bridge, no welcome/login or protected playback proof",
+    "cleanHostEvidenceId": "ev_b62b119b262bf72d9f6416ba09b02a53bb469a7804fa44defa72fba9b916f92d",
+    "cleanHostReproducedSameScreenshot": true
+  },
+  "welcomeModuleLoad": {
+    "result": "module-loaded",
+    "registeredModules": 1058,
+    "evaluatedModules": 1011,
+    "entryModule": "86503",
+    "dataFabricated": false,
+    "networkAllowed": false,
+    "constructorInvoked": false,
+    "scope": "Original module exports load with a strict local graphics/metadata subset; class availability is not a displayed welcome or login."
+  },
+  "anonymousMetadata": {
+    "bag": {
+      "status": 200,
+      "uvSearchPresent": true,
+      "identity": "original ATVE frontend identity, truthful LinuxPC platform",
+      "accountHeadersUsed": false,
+      "cookiesSent": false
+    },
+    "configuration": {
+      "path": "/uts/v3/configurations",
+      "method": "POST",
+      "status": 400,
+      "safeResponse": "400:Invalid request",
+      "correctedProtocolUserAgentStatus": 400,
+      "manufacturerSubstitutionUsed": false,
+      "exactCause": "unresolved serialization or supported platform-family contract; no certificate/DRM conclusion"
+    },
+    "welcomeDataObtained": false
+  },
+  "ownedSourceValidation": {
+    "syntaxChecks": "pass",
+    "nodeTests": {
+      "passed": 5,
+      "failed": 0
+    },
+    "pythonToolTests": {
+      "passed": 3,
+      "failed": 0
+    },
+    "runtime": "clean source host reproduced the original splash with normal exit0; welcome/login/playback unverified"
+  }
 }
