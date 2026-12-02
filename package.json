@@ -1,13 +1,15 @@
 {
   "name": "appletv-tv-linux-research",
   "version": "0.0.1",
-  "description": "Focused interoperability research and original-source splash renderer for Linux",
+  "description": "Focused original Apple TV frontend interoperability research and Linux graphics adapters",
   "private": true,
   "license": "MIT",
   "main": "src/main.cjs",
   "scripts": {
-    "check": "node --check src/main.cjs && node --check src/renderer.cjs && node --check src/resources.cjs",
+    "check": "node --check src/main.cjs && node --check src/renderer.cjs && node --check src/resources.cjs && node --check src/welcome-canvas.cjs",
     "test": "node --test test/*.test.cjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

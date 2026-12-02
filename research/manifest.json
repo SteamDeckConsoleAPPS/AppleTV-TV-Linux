@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "app": "Apple TV",
-  "checkpoint": "focused-native-and-original-splash-on-linux",
+  "checkpoint": "real-anonymous-welcome-metadata-and-partial-original-welcome-render",
   "package": {
     "artifact": "apple-tv-original.ipk",
     "bytes": 24886220,
@@ -211,8 +211,8 @@
         "fragmentPresent": false
       }
     ],
-    "codeExecuted": false,
-    "coverage": "Literal text candidates; not control-flow or runtime proof"
+    "coverage": "Literal text candidates; not control-flow or runtime proof",
+    "staticInspectionExecutedCode": false
   },
   "reaJavaScript": {
     "parentEvidenceId": "ev_426afb7bc05ad2b82664f1b384904d110529797e0700eb279d44cc22dd520850",
@@ -418,21 +418,23 @@
     "bootstrap.js loads app, vendor and page chunks through local CommonJS require; named welcome and QR flow resources exist.",
     "A public unauthenticated OTA GET returned a signed JetPack version2 archive, not HTML. No archive mounted or signature trust claim.",
     "Original unmodified main.js splash source ran in a local Linux Canvas2D adapter and produced the recorded screenshot.",
-    "WelcomeScreenFlow obtains server welcome data from an UTS-discovered getWelcomeScreen route before constructing the original page."
+    "WelcomeScreenFlow obtains server welcome data from an UTS-discovered getWelcomeScreen route before constructing the original page.",
+    "Anonymous source-exact UTS configuration returned200, declaring a nonsigned getWelcomeScreen route; the real Welcome response also returned200.",
+    "The original Welcome constructor, layout and appearance animation generated14 drawing commands; an owned Linux Canvas helper rendered the actual partial frame."
   ],
   "limits": [
     "Original ARM executable was never executed; no TV contacted.",
-    "No account, login, media-license or playback request was made. No DRM/key/identity files extracted or read.",
-    "Original JavaScript executed only in owned offline module-load and original-splash probes; the complete client was not run.",
-    "Welcome class exports loaded, but no server welcome data was fabricated and the Welcome constructor was not invoked.",
+    "No account, QR authorization, login, media-license or playback request was made. No DRM/key/device-identity files extracted or read.",
+    "Original JavaScript executed only in controlled offline module/layout and graphics probes; the complete client was not run.",
+    "Actual Welcome constructor/layout/draws rendered a partial frame with real anonymous metadata; no QR or sign-in data was fabricated.",
     "The downloaded JetPack remains private and unmounted; archive signature trust and full content layout remain unverified.",
     "No complete Linux port, protected playback, output quality or Steam Deck compatibility claim."
   ],
-  "nextAction": "Resolve anonymous configuration serialization/platform-family requirements while retaining truthful Linux identity; finish real text/image/layout bridge, then instantiate original Welcome only with an actual provider response. No brand guessing or account/media calls in this checkpoint.",
+  "nextAction": "Review original sign-in/QR native obligations before any account-related request; integrate remaining UI/store/input bindings. The current clean main entry point remains the bounded splash host; recorded-scene helper is provided separately.",
   "privateEvidenceDirectory": "build/research",
   "proprietaryCodeIncluded": false,
   "createdAtUtc": "2026-12-02T22:20:30.412509+00:00",
-  "updatedAtUtc": "2026-12-02T23:03:06.264073+00:00",
+  "updatedAtUtc": "2026-12-02T23:44:05Z",
   "ota": {
     "status": 200,
     "bytes": 4317467,
@@ -491,8 +493,8 @@
     "entryModule": "86503",
     "dataFabricated": false,
     "networkAllowed": false,
-    "constructorInvoked": false,
-    "scope": "Original module exports load with a strict local graphics/metadata subset; class availability is not a displayed welcome or login."
+    "constructorInvoked": true,
+    "scope": "Original Welcome constructor, layout, appearance fade and recorded drawing commands completed with real anonymous provider data; QR data was not supplied or fabricated."
   },
   "anonymousMetadata": {
     "bag": {
@@ -505,24 +507,95 @@
     "configuration": {
       "path": "/uts/v3/configurations",
       "method": "POST",
-      "status": 400,
-      "safeResponse": "400:Invalid request",
-      "correctedProtocolUserAgentStatus": 400,
-      "manufacturerSubstitutionUsed": false,
-      "exactCause": "unresolved serialization or supported platform-family contract; no certificate/DRM conclusion"
+      "status": 200,
+      "bytes": 211839,
+      "sha256": "beec2934ee6cabacd4aa040104f63dc75c921be30472d9abdc4a83334d2d1a84",
+      "priorStatuses": [
+        400,
+        400
+      ],
+      "priorCause": "Source-exact configuration and serialization resolved the request; multiple corrected fields prevent isolated single-variable attribution.",
+      "frontendSchemaFamily": {
+        "queryField": "mfr",
+        "value": "LG",
+        "source": "Original module78070 unconditional frontend factory and getMfr; not a unique native device identity."
+      },
+      "actualPlatform": {
+        "os": "Linux",
+        "model": "Linuxx64",
+        "maker": "LinuxPC"
+      },
+      "deviceIdentitySupplied": false,
+      "certificateSupplied": false,
+      "accountHeadersSent": false,
+      "cookiesSent": false,
+      "drmCapabilitiesSupplied": false
     },
-    "welcomeDataObtained": false
+    "welcomeDataObtained": true,
+    "welcome": {
+      "path": "/uts/v3/welcome-screen",
+      "method": "GET",
+      "status": 200,
+      "bytes": 12455,
+      "sha256": "ffe703addf7a182a3ca98af63fbd94a119f1700b917415e01e640f5c26d07e34",
+      "needsMescal": false,
+      "needsLocation": true,
+      "locationSupplied": false,
+      "queryValuesPublished": false,
+      "variant": "QRWithRemote",
+      "qrAuthorizationRequested": false,
+      "accountHeadersSent": false,
+      "cookiesSent": false
+    }
   },
   "ownedSourceValidation": {
     "syntaxChecks": "pass",
     "nodeTests": {
-      "passed": 5,
+      "passed": 10,
       "failed": 0
     },
     "pythonToolTests": {
       "passed": 3,
       "failed": 0
     },
-    "runtime": "clean source host reproduced the original splash with normal exit0; welcome/login/playback unverified"
+    "runtime": "Original splash and partial original Welcome captured normally with verified owned-process cleanup; login/navigation/playback remain unverified."
+  },
+  "welcomeRuntime": {
+    "runtimeEvidenceId": "ev_116923b94c01ad99cd883c69473b9d1eb09dea5fb3779bc6ddc17ec92855c816",
+    "result": "partial-original-welcome-rendered",
+    "electron": "44.10.1",
+    "chrome": "152.0.7977.169",
+    "platform": "linux",
+    "architecture": "x64",
+    "originalConstructorInvoked": true,
+    "layoutDimensions": [
+      1280,
+      720
+    ],
+    "appearanceOpacity": 1,
+    "drawingContexts": 11,
+    "drawingOperations": 14,
+    "rasterImages": 1,
+    "svgImages": 1,
+    "textLayouts": 1,
+    "gradients": 1,
+    "fontShaper": "Pillow/FreeType with supplied SFHello fonts; English/single main format subset",
+    "ownedRenderer": "Canvas2D implementation of recorded original drawing commands",
+    "sourceModified": false,
+    "qrDataFabricated": false,
+    "signInVerified": false,
+    "accountActions": false,
+    "mediaRequests": false,
+    "backgroundVideoEnabled": false,
+    "steamDeckDeviceTested": false,
+    "exitCode": 0,
+    "ownedCleanup": "verified",
+    "pageNetworkAllowed": false,
+    "screenshot": {
+      "path": "docs/screenshots/apple-tv-original-welcome-partial.png",
+      "bytes": 1267718,
+      "sha256": "f022273880b7e5c46ac819cfb88c988522d1e737de78a8aeea99e8df25fcf9f2"
+    },
+    "scope": "Actual original page constructor, layout, fade and drawing instructions. No QR/sign-in, integrated navigation, account or playback proof. Separate private harness; clean main entry point remains splash-only."
   }
 }
