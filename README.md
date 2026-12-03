@@ -55,3 +55,14 @@ Optional `--capture=/absolute/path/to/new-image.png` runs a hidden, bounded capt
 ## Project and material boundaries
 
 Our tools, adapter and documentation use the [MIT license](LICENSE). Apple TV, its interface and service belong to Apple; this independent project is unaffiliated with Apple. The screenshot documents interoperability work. Original packages, proprietary source/binaries, credentials, device identity, DRM material and raw analysis are excluded from Git.
+
+<!-- screenshots:start -->
+
+## Screenshots
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/apple-tv-original-splash.png" alt="Original Apple TV splash screen." width="480" /><br />Original Apple TV splash screen.</td><td width="50%"><img src="docs/screenshots/apple-tv-original-welcome-partial.png" alt="Partially rendered original Apple TV welcome screen; sign-in and playback are not demonstrated." width="480" /><br />Partially rendered original Apple TV welcome screen; sign-in and playback are not demonstrated.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+

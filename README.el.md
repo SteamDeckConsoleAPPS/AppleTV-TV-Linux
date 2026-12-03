@@ -55,3 +55,14 @@ npm test
 ## Υλικό και προέλευση
 
 Δικά μας εργαλεία και τεκμηρίωση: [MIT](LICENSE). Apple TV, διεπαφή και υπηρεσία ανήκουν στην Apple. Το project είναι ανεξάρτητο. Το screenshot τεκμηριώνει τη δοκιμή· αρχικά πακέτα, ιδιόκτητος κώδικας, στοιχεία λογαριασμού/συσκευής, DRM υλικό και raw analysis δεν περιλαμβάνονται στο Git.
+
+<!-- screenshots:start -->
+
+## Εικόνες εφαρμογής
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/apple-tv-original-splash.png" alt="Η αυθεντική splash οθόνη του Apple TV." width="480" /><br />Η αυθεντική splash οθόνη του Apple TV.</td><td width="50%"><img src="docs/screenshots/apple-tv-original-welcome-partial.png" alt="Μερικώς αποδοσμένη αυθεντική οθόνη υποδοχής Apple TV· δεν τεκμηριώνει σύνδεση ή αναπαραγωγή." width="480" /><br />Μερικώς αποδοσμένη αυθεντική οθόνη υποδοχής Apple TV· δεν τεκμηριώνει σύνδεση ή αναπαραγωγή.</td></tr>
+</table>
+
+<!-- screenshots:end -->
+
