@@ -12,6 +12,7 @@ The original splash and a partial Welcome page render. Complete sign-in, catalog
 - Selected native startup/archive functions examined with Ghidra.
 - Original drawing/layout instructions rendered through owned Linux graphics adapters.
 - Anonymous configuration and Welcome metadata examined; no account or QR result fabricated.
+- Original anonymous Home catalogue returned HTTP 200 with 7 shelves and 74 items. Rendering that catalogue and navigating it remain ahead; see the [authentication checkpoint](docs/AUTHENTICATION.md).
 
 ## Research screenshots
 

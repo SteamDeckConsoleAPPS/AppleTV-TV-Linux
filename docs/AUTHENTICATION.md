@@ -7,6 +7,7 @@ Updated December 4, 2026. **Apple TV playback is not working in this project.**
 | Experiment | Observation | What remains unproved |
 | --- | --- | --- |
 | Original anonymous configuration and Welcome metadata | Both returned HTTP200. The real Welcome response selected `QRWithRemote`. | Account authentication, catalogue navigation and playback. |
+| Original anonymous Home catalogue | A source-derived configuration refresh POST and one GET to its discovered Home route both returned HTTP 200. The real response contains 7 shelves and 74 items. | Rendering and navigating that catalogue in the original TV host; personalized content and playback. |
 | Original native QR creation | Two retained attempts returned HTTP403. Neither returned the required code, validator, polling information or QR session. | The cause of rejection and an accepted native session. No QR was fabricated. |
 | Official public website | The unchanged `https://tv.apple.com/` loaded in a separate private-profile Linux window. Sign In was visible; no unsupported-browser message or renderer crash was observed at initial load. | Completed login, signed-in account refresh, TV-store integration and playback. |
 
@@ -21,6 +22,16 @@ The source distinguishes initialization, UI readiness and authentication complet
 The hosted flow checks real Apple HTTPS origins. The current experiment therefore loads the official website unchanged. It does not imitate an Apple origin, remove provider checks or place a local parent in control of the hosted authentication frame.
 
 This experiment is separate from the LG TV interface. A successful website login would be a useful milestone; it would not, by itself, prove that the original TV account services can consume that session.
+
+## Account adapter boundary
+
+Static review found a platform-account path in the original SDK, which does not require inventing a native QR result. Genuine web account fields could populate part of that model. However, the selected LG client expects legacy DSID/cookie data for its shared-user interface and configures a native signed JWT provider. The current public website uses developer/user-token credentials with different routing. Setting an `activeAccount` or receiving `signedin` alone would not satisfy those contracts. A compatible, explicit web-backed account/request adapter is still needed.
+
+## Anonymous catalogue
+
+The original tab/router/store path resolves Home from the server-discovered `getCanvasBinding` configuration. The route declares `needsMescal=false`. Because the retained configuration had expired, the bounded test first refreshed anonymous configuration once, then made one catalogue GET, without retries.
+
+The response contains a genuine `data.canvas`: 7 shelves with 74 items across the `epicStage`, `upNextLockup`, `chart`, `lockup` and `epicShowcase` display types. Its size is 404,448 bytes and SHA256 is `c81a08c8a6e6db6980f7326ca2ba7bf8d999a8bc1b4710c92ff49f8d2e550af9`. No account headers, cookies, browser profile, TV device identity, location or native code execution were used. This confirms anonymous catalogue data access; it does not demonstrate a rendered catalogue, signed-in service access or playback.
 
 ## Original TV interface
 
