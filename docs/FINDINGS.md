@@ -2,6 +2,8 @@
 
 The machine-readable [manifest](../research/manifest.json) binds these observations to exact package, executable, source and screenshot hashes. Original artifacts and full pseudocode remain private.
 
+The later [authentication checkpoint](AUTHENTICATION.md) records the native QR rejection and separate official web sign-in experiment. Successful TV account authentication and playback remain unconfirmed.
+
 ## Package and frontend
 
 The retained application reports17.0.4. Its SquashFS payload contains a27,859,380-byte ARM EABI5 executable and local CommonJS/webpack JavaScript. The frontend manifest reports17.0.0.J35L248, built2026-09-21. The selected bootstrap loads vendor/app chunks and named Welcome, QR, settings and player modules.
