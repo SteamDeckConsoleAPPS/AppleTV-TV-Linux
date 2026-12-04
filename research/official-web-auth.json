@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-04T17:15:42.672884+00:00",
+  "mode": "official desktop web sign-in, not original LG/IPK TV UI",
+  "normal_apple_account_signin_user_confirmed": true,
+  "completion_was_delayed": true,
+  "compatibility_changes_present": [
+    "truthful Linux Chrome user agent",
+    "scoped cross-origin Apple authentication storage permissions"
+  ],
+  "sole_root_cause_proven": false,
+  "protected_video_playback": "untested",
+  "untested_reason": "The test account has no active subscription and the service requested renewal. No purchase or account change was performed.",
+  "safe_observed_auth_statuses": {
+    "IDENTITY_FEDERATION": 200,
+    "IDENTITY_SRP_INIT": 200,
+    "IDENTITY_SRP_COMPLETE": 409,
+    "IDENTITY_DEVICE_VERIFICATION": 204
+  },
+  "raw_authentication_bodies_or_values_inspected": false,
+  "existing_browser_session_copied": false,
+  "native_tv_identity_or_provisioning_fabricated": false,
+  "renderer_crashes_observed": 0,
+  "storage_permission_calls_observed": 0,
+  "original_tv_frontend": "Partial Welcome; account/player adapters remain unimplemented.",
+  "validation": {
+    "node_tests_passed": 23,
+    "syntax_check": "passed",
+    "runtime_identity_check": "passed without launching a GUI"
+  },
+  "source": [
+    "src/official-web/entry.cjs",
+    "src/official-web/auth-policy.cjs",
+    "src/official-web/navigation.cjs",
+    "src/official-web/safe-diagnostics.cjs",
+    "src/official-web/playback-runtime.cjs",
+    "tools/run_official_web.py",
+    "tools/official-web-runtime.json"
+  ]
+}

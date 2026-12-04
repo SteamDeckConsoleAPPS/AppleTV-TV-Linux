@@ -19,3 +19,10 @@ __pycache__/
 dist/
 *.AppImage
 *.jetpack
+*.proof.json
+*.sqlite*
+*.db
+Cookies
+Local State
+*-profile/
+private-status.json

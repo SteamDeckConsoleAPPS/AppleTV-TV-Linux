@@ -597,5 +597,11 @@
       "sha256": "f022273880b7e5c46ac819cfb88c988522d1e737de78a8aeea99e8df25fcf9f2"
     },
     "scope": "Actual original page constructor, layout, fade and drawing instructions. No QR/sign-in, integrated navigation, account or playback proof. Separate private harness; clean main entry point remains splash-only."
+  },
+  "official_web_authentication": {
+    "normal_signin_user_confirmed": true,
+    "protected_playback": "untested - no active test subscription",
+    "scope": "Separate official website; not the original TV frontend",
+    "evidence_manifest": "research/official-web-auth.json"
   }
 }

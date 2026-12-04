@@ -1,12 +1,12 @@
 {
   "name": "appletv-tv-linux-research",
   "version": "0.0.1",
-  "description": "Focused original Apple TV frontend interoperability research and Linux graphics adapters",
+  "description": "Original Apple TV frontend research with a separate user-confirmed official-web sign-in baseline",
   "private": true,
   "license": "MIT",
   "main": "src/main.cjs",
   "scripts": {
-    "check": "node --check src/main.cjs && node --check src/renderer.cjs && node --check src/resources.cjs && node --check src/welcome-canvas.cjs",
+    "check": "node tools/check.cjs",
     "test": "node --test test/*.test.cjs"
   },
   "engines": {
